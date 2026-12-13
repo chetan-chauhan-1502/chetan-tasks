@@ -1,0 +1,88 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@keyframes loader-brand-in {
+  from {
+    opacity: 0;
+    filter: blur(7px);
+    transform: scale(0.98);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: scale(1);
+  }
+}
+
+@keyframes loader-progress {
+  from {
+    transform: translateX(-120%);
+  }
+  to {
+    transform: translateX(650%);
+  }
+}
+
+.loader-brand {
+  animation: loader-brand-in 700ms ease-out both;
+}
+
+.loader-progress {
+  animation: loader-progress 1.1s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loader-brand,
+  .loader-progress {
+    animation: none;
+  }
+}
+
+@layer base {
+  :root {
+    --background: 220 100% 98%;
+    --foreground: 0 0% 4%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 4%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 4%;
+    --primary: 224 76% 48%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 220 30% 95%;
+    --secondary-foreground: 0 0% 4%;
+    --muted: 220 30% 95%;
+    --muted-foreground: 220 11% 41%;
+    --accent: 217 91% 60%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 0% 4%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 220 40% 91%;
+    --input: 220 40% 91%;
+    --ring: 217 91% 60%;
+    --radius: 0.9rem;
+  }
+  .dark {
+    --background: 0 0% 0%;
+    --foreground: 0 0% 100%;
+    --card: 240 8% 6%;
+    --card-foreground: 0 0% 100%;
+    --popover: 240 8% 6%;
+    --popover-foreground: 0 0% 100%;
+    --primary: 222 87% 56%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 240 7% 11%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 240 7% 11%;
+    --muted-foreground: 218 15% 65%;
+    --accent: 213 94% 68%;
+    --accent-foreground: 0 0% 0%;
+    --destructive: 0 0% 100%;
+    --destructive-foreground: 0 0% 4%;
+    --border: 228 14% 15%;
+    --input: 228 14% 15%;
+    --ring: 213 94% 68%;
+  }
+  * { @apply border-border; }
+  body { @apply bg-background text-foreground antialiased transition-colors duration-300; }
+}
